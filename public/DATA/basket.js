@@ -564,7 +564,7 @@ Food Name : ${matchingFood.name}Food Price : ${matchingFood.price }Quantity: ${b
             const respond = await response.json();
             if (respond.data === 'Order successfully Created'){
               const ErroHtml = document.querySelector('.js-wrong-input');
-            let errorMessage = ` <div class="location-found">Your Order Was Successfully Placed</div>`;
+            let errorMessage = ` <div class="location-found">Your Order Was Successfully Placed!!</div>`;
             ErroHtml.innerHTML = errorMessage;
             console.log('creatd');
             id = setTimeout(() =>{
