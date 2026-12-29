@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>testing</title>
+</head>
+<body>
+  <div class="div-tester">
+    holding
+  </div>
+  <input placeholder="Method" class="js-method">
+  <input placeholder="Url" class="js-url">
+  <input placeholder="Text" class="js-text">
+  <button class="js-button">click</button>
+  <script>
+    document.querySelector('.js-button')
+      .addEventListener('click', async () => { 
+          try{
+            const url = document.querySelector('.js-url').value;
+            const requestMethod = document.querySelector('.js-method').value
+            const text = document.querySelector('.js-text').value
+            
+            const response =  await fetch(url, {
+            method: requestMethod.toUpperCase(),
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              name:  text
+            })
+
+            });
+            const respond = await response.json();
+            document.querySelector('.div-tester').innerHTML = JSON.stringify(respond);
+          }catch(error){
+          console.log(Error)
+          }
+    
+      
+      })
+     
+  </script>
+</body>
+</html>
