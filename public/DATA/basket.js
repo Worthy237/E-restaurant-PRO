@@ -566,13 +566,16 @@ Food Name : ${matchingFood.name}Food Price : ${matchingFood.price }Quantity: ${b
               const ErroHtml = document.querySelector('.js-wrong-input');
             let errorMessage = ` <div class="location-found">Your Order Was Successfully Placed</div>`;
             ErroHtml.innerHTML = errorMessage;
-            
+            console.log('creatd');
             id = setTimeout(() =>{
               errorMessage = '';
               ErroHtml.innerHTML = errorMessage;
-            }, 7000);
+            }, 8000);
             localStorage.removeItem('basket');
-            renderBasketPage();
+            id = setTimeout(() =>{
+             renderBasketPage();
+            }, 7000);
+            // 
             
               
             }
